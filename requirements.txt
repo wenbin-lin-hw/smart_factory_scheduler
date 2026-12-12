@@ -1,0 +1,4 @@
+# Install Webots separately for its simulator and controller Python API.
+numpy>=1.26
+scipy>=1.11
+torch>=2.2

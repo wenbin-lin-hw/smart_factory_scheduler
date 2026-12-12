@@ -79,8 +79,8 @@ from metrics_collector import MetricsCollector, SafetyEvent
 from joint_plan_transaction import JointPlanTransaction
 from training_scenarios import formal_scenario_config
 from dual_objective import (
-    UtilityScoreConfig, UtilityV2RewardProfile, count_evaluation,
-    utility_v2_evaluation, apply_physical_action_rewards,
+    UtilityScoreConfig, UtilityRewardProfile, count_evaluation,
+    utility_evaluation, apply_physical_action_rewards,
     physical_episode_reward_attribution,
 )
 
@@ -2672,8 +2672,8 @@ class FactorySupervisor:
             if not isinstance(reward_values, dict):
                 raise ValueError("utility reward profile is invalid")
             allowed = {
-                field.name for field in fields(UtilityV2RewardProfile)}
-            reward_profile = UtilityV2RewardProfile(**{
+                field.name for field in fields(UtilityRewardProfile)}
+            reward_profile = UtilityRewardProfile(**{
                 key: value for key, value in reward_values.items()
                 if key in allowed})
             reward_profile = replace(
@@ -2733,7 +2733,7 @@ class FactorySupervisor:
             }
         count_score = count_evaluation(
             tasks, horizon_seconds=float(SIM_DURATION))
-        utility_score = utility_v2_evaluation(
+        utility_score = utility_evaluation(
             tasks, self._utility_score_config,
             route_distances=route_distances)
         result = {
@@ -2742,11 +2742,12 @@ class FactorySupervisor:
         }
         if getattr(self.scheduler, "graph_expert", False):
             result["graph_expert"] = self.scheduler.evaluation_metadata()
-        if getattr(self.scheduler, "sarsa_v4", False):
+        if getattr(self.scheduler, "neural_sarsa", False):
             result["neural_sarsa"] = self.scheduler.finalize(
                 tasks, float(SIM_DURATION), self.metrics.physical_collision_count,
                 utility_profile=self._utility_reward_profile,
                 output_path=os.environ.get(
+                    "SMART_FACTORY_SARSA_OUTPUT_MODEL") or os.environ.get(
                     "SMART_FACTORY_SARSA_V4_OUTPUT_MODEL") or None)
         if self._physical_fine_tune_enabled:
             objective = os.environ.get(
@@ -6305,7 +6306,7 @@ class FactorySupervisor:
         if not getattr(self, "system_ready", True) or getattr(
                 self, "startup_failed", False):
             return
-        if getattr(self.scheduler, "sarsa_v4", False):
+        if getattr(self.scheduler, "neural_sarsa", False):
             self.scheduler.observe(
                 self.task_generator.tasks_generated, self.sim_time,
                 self.metrics.physical_collision_count,

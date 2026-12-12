@@ -1,4 +1,4 @@
-"""SARSA v3 observations: all eight robots, twenty candidates, shared traffic.
+"""Base SARSA observations: all eight robots, twenty candidates, shared traffic.
 
 Only information available at the decision time is used. Action indices retain
 the 8*20 + WAIT layout; value parameters are shared across all pair actions.
@@ -102,7 +102,7 @@ def build_snapshot(robots, tasks, context, *, allow_wait=False):
         raise ValueError("invalid SARSA episode clock")
     robot_ids = tuple(sorted(robots))
     if len(robot_ids) > MAX_ROBOTS:
-        raise ValueError("SARSA v3 supports at most eight robots")
+        raise ValueError("Neural SARSA supports at most eight robots")
     traffic = context.traffic_context
     if (not isinstance(traffic, TrafficSnapshot) or traffic.now != now or
             set(traffic.robots) != set(robot_ids)):

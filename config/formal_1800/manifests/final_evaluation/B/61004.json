@@ -1,0 +1,2298 @@
+{
+  "consistency_key": {
+    "deadline_config_hash": "4c263016bf6a2b29d675805c07bb7ef410ac4f5884c6ab63a6a73c0f7e1f5a56",
+    "duration_seconds": 1800.0,
+    "initial_task_immediately": true,
+    "scenario_config_hash": "0fe96d15da1c7acc99d7d8ff46e4b232727ce1f523f0cb75f2663b15b5eddf4e",
+    "scenario_id": "B",
+    "seed": 61004,
+    "simulation_timestep_ms": 16,
+    "task_generator_version": "webots-poisson-tick-v1"
+  },
+  "manifest_sha256": "31fcdd13c1fa3ea3b3f28cc327318f4ab51bfd73a8bd6936fea1f19ea93f46f8",
+  "metadata": {
+    "deadline_config": {
+      "1": null,
+      "2": 425,
+      "3": 275
+    },
+    "deadline_config_hash": "4c263016bf6a2b29d675805c07bb7ef410ac4f5884c6ab63a6a73c0f7e1f5a56",
+    "duration_seconds": 1800.0,
+    "initial_task_immediately": true,
+    "manifest_version": "canonical-task-manifest-v1",
+    "scenario_config": {
+      "active_parking_states": {
+        "1": {
+          "heading": 0.0,
+          "position": [
+            -4.0,
+            3.0
+          ]
+        },
+        "2": {
+          "heading": 0.0,
+          "position": [
+            -4.0,
+            -3.0
+          ]
+        },
+        "3": {
+          "heading": 3.14159,
+          "position": [
+            4.0,
+            3.0
+          ]
+        },
+        "4": {
+          "heading": 3.14159,
+          "position": [
+            4.0,
+            -3.0
+          ]
+        },
+        "5": {
+          "heading": 1.5708,
+          "position": [
+            -7.0,
+            0.0
+          ]
+        }
+      },
+      "description": "5 robots, moderate task arrival rate (1 task per 15 seconds)",
+      "grid_resolution": 0.25,
+      "inactive_robot_semantics": "removed_from_webots_scene",
+      "initial_task_immediately": true,
+      "locations": {
+        "S1": [
+          -3.0,
+          1.5
+        ],
+        "S2": [
+          -1.0,
+          1.5
+        ],
+        "S3": [
+          1.0,
+          1.5
+        ],
+        "S4": [
+          3.0,
+          1.5
+        ],
+        "S5": [
+          -3.0,
+          -1.5
+        ],
+        "S6": [
+          -1.0,
+          -1.5
+        ],
+        "S7": [
+          1.0,
+          -1.5
+        ],
+        "S8": [
+          3.0,
+          -1.5
+        ],
+        "WS1": [
+          -6.0,
+          3.5
+        ],
+        "WS2": [
+          0.0,
+          3.5
+        ],
+        "WS3": [
+          6.0,
+          3.5
+        ],
+        "WS4": [
+          -6.0,
+          -3.5
+        ],
+        "WS5": [
+          0.0,
+          -3.5
+        ],
+        "WS6": [
+          6.0,
+          -3.5
+        ]
+      },
+      "name": "Medium Fleet",
+      "num_robots": 5,
+      "planner_keep_out_boxes": [
+        {
+          "cx": -3.0,
+          "cy": 0.0,
+          "hx": 0.6799999999999999,
+          "hy": 1.18,
+          "name": "shelf_1"
+        },
+        {
+          "cx": -1.0,
+          "cy": 0.0,
+          "hx": 0.6799999999999999,
+          "hy": 1.18,
+          "name": "shelf_2"
+        },
+        {
+          "cx": 1.0,
+          "cy": 0.0,
+          "hx": 0.6799999999999999,
+          "hy": 1.18,
+          "name": "shelf_3"
+        },
+        {
+          "cx": 3.0,
+          "cy": 0.0,
+          "hx": 0.6799999999999999,
+          "hy": 1.18,
+          "name": "shelf_4"
+        },
+        {
+          "cx": -6.0,
+          "cy": 5.0,
+          "hx": 1.18,
+          "hy": 0.9299999999999999,
+          "name": "WS1_table"
+        },
+        {
+          "cx": 0.0,
+          "cy": 5.0,
+          "hx": 1.18,
+          "hy": 0.9299999999999999,
+          "name": "WS2_table"
+        },
+        {
+          "cx": 6.0,
+          "cy": 5.0,
+          "hx": 1.18,
+          "hy": 0.9299999999999999,
+          "name": "WS3_table"
+        },
+        {
+          "cx": -6.0,
+          "cy": -5.0,
+          "hx": 1.18,
+          "hy": 0.9299999999999999,
+          "name": "WS4_table"
+        },
+        {
+          "cx": 0.0,
+          "cy": -5.0,
+          "hx": 1.18,
+          "hy": 0.9299999999999999,
+          "name": "WS5_table"
+        },
+        {
+          "cx": 6.0,
+          "cy": -5.0,
+          "hx": 1.18,
+          "hy": 0.9299999999999999,
+          "name": "WS6_table"
+        }
+      ],
+      "scenario_config_version": "factory-scenario-v1",
+      "task_interval": 15.0,
+      "training_geometry": "factory-grid-astar-v3-online"
+    },
+    "scenario_config_hash": "0fe96d15da1c7acc99d7d8ff46e4b232727ce1f523f0cb75f2663b15b5eddf4e",
+    "scenario_id": "B",
+    "seed": 61004,
+    "task_generator_version": "webots-poisson-tick-v1",
+    "timestep_ms": 16
+  },
+  "task_manifest_sha256": "c594531dff991a631b78353a2f45fb50205a294594a8e0a843b1b20e53a61bcf",
+  "tasks": [
+    {
+      "arrival_time": 0.0,
+      "deadline_time": 275.0,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": 275,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 3,
+      "sequence_index": 0,
+      "task_id": 1
+    },
+    {
+      "arrival_time": 23.424,
+      "deadline_time": null,
+      "delivery_location": "S4",
+      "delivery_position": [
+        3.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 1,
+      "task_id": 2
+    },
+    {
+      "arrival_time": 51.92,
+      "deadline_time": null,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 2,
+      "task_id": 3
+    },
+    {
+      "arrival_time": 81.08800000000001,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 3,
+      "task_id": 4
+    },
+    {
+      "arrival_time": 89.248,
+      "deadline_time": 514.248,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "S5",
+      "pickup_position": [
+        -3.0,
+        -1.5
+      ],
+      "priority": 2,
+      "sequence_index": 4,
+      "task_id": 5
+    },
+    {
+      "arrival_time": 105.056,
+      "deadline_time": null,
+      "delivery_location": "S3",
+      "delivery_position": [
+        1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 5,
+      "task_id": 6
+    },
+    {
+      "arrival_time": 105.136,
+      "deadline_time": null,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 6,
+      "task_id": 7
+    },
+    {
+      "arrival_time": 134.704,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 7,
+      "task_id": 8
+    },
+    {
+      "arrival_time": 167.6,
+      "deadline_time": null,
+      "delivery_location": "WS2",
+      "delivery_position": [
+        0.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS4",
+      "pickup_position": [
+        -6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 8,
+      "task_id": 9
+    },
+    {
+      "arrival_time": 203.056,
+      "deadline_time": null,
+      "delivery_location": "S2",
+      "delivery_position": [
+        -1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 9,
+      "task_id": 10
+    },
+    {
+      "arrival_time": 236.096,
+      "deadline_time": null,
+      "delivery_location": "S5",
+      "delivery_position": [
+        -3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 10,
+      "task_id": 11
+    },
+    {
+      "arrival_time": 272.4,
+      "deadline_time": 697.4,
+      "delivery_location": "S3",
+      "delivery_position": [
+        1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS4",
+      "pickup_position": [
+        -6.0,
+        -3.5
+      ],
+      "priority": 2,
+      "sequence_index": 11,
+      "task_id": 12
+    },
+    {
+      "arrival_time": 283.136,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 12,
+      "task_id": 13
+    },
+    {
+      "arrival_time": 294.86400000000003,
+      "deadline_time": 569.864,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": 275,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 3,
+      "sequence_index": 13,
+      "task_id": 14
+    },
+    {
+      "arrival_time": 295.92,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 14,
+      "task_id": 15
+    },
+    {
+      "arrival_time": 300.016,
+      "deadline_time": 725.0160000000001,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS4",
+      "pickup_position": [
+        -6.0,
+        -3.5
+      ],
+      "priority": 2,
+      "sequence_index": 15,
+      "task_id": 16
+    },
+    {
+      "arrival_time": 369.104,
+      "deadline_time": null,
+      "delivery_location": "S8",
+      "delivery_position": [
+        3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 16,
+      "task_id": 17
+    },
+    {
+      "arrival_time": 381.264,
+      "deadline_time": null,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S5",
+      "pickup_position": [
+        -3.0,
+        -1.5
+      ],
+      "priority": 1,
+      "sequence_index": 17,
+      "task_id": 18
+    },
+    {
+      "arrival_time": 383.68,
+      "deadline_time": null,
+      "delivery_location": "S7",
+      "delivery_position": [
+        1.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 18,
+      "task_id": 19
+    },
+    {
+      "arrival_time": 403.024,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 19,
+      "task_id": 20
+    },
+    {
+      "arrival_time": 423.584,
+      "deadline_time": null,
+      "delivery_location": "S3",
+      "delivery_position": [
+        1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 20,
+      "task_id": 21
+    },
+    {
+      "arrival_time": 448.576,
+      "deadline_time": null,
+      "delivery_location": "S8",
+      "delivery_position": [
+        3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 21,
+      "task_id": 22
+    },
+    {
+      "arrival_time": 465.79200000000003,
+      "deadline_time": 890.792,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 2,
+      "sequence_index": 22,
+      "task_id": 23
+    },
+    {
+      "arrival_time": 470.416,
+      "deadline_time": null,
+      "delivery_location": "S8",
+      "delivery_position": [
+        3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 23,
+      "task_id": 24
+    },
+    {
+      "arrival_time": 496.672,
+      "deadline_time": null,
+      "delivery_location": "S4",
+      "delivery_position": [
+        3.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 24,
+      "task_id": 25
+    },
+    {
+      "arrival_time": 504.976,
+      "deadline_time": 929.976,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 2,
+      "sequence_index": 25,
+      "task_id": 26
+    },
+    {
+      "arrival_time": 510.624,
+      "deadline_time": 935.624,
+      "delivery_location": "S6",
+      "delivery_position": [
+        -1.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 2,
+      "sequence_index": 26,
+      "task_id": 27
+    },
+    {
+      "arrival_time": 515.184,
+      "deadline_time": 940.184,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 2,
+      "sequence_index": 27,
+      "task_id": 28
+    },
+    {
+      "arrival_time": 524.7040000000001,
+      "deadline_time": null,
+      "delivery_location": "WS5",
+      "delivery_position": [
+        0.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S1",
+      "pickup_position": [
+        -3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 28,
+      "task_id": 29
+    },
+    {
+      "arrival_time": 526.848,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 29,
+      "task_id": 30
+    },
+    {
+      "arrival_time": 602.5600000000001,
+      "deadline_time": 1027.56,
+      "delivery_location": "WS5",
+      "delivery_position": [
+        0.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 2,
+      "sequence_index": 30,
+      "task_id": 31
+    },
+    {
+      "arrival_time": 629.248,
+      "deadline_time": null,
+      "delivery_location": "S6",
+      "delivery_position": [
+        -1.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 31,
+      "task_id": 32
+    },
+    {
+      "arrival_time": 642.5120000000001,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 32,
+      "task_id": 33
+    },
+    {
+      "arrival_time": 648.688,
+      "deadline_time": null,
+      "delivery_location": "WS2",
+      "delivery_position": [
+        0.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 33,
+      "task_id": 34
+    },
+    {
+      "arrival_time": 659.808,
+      "deadline_time": null,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S8",
+      "pickup_position": [
+        3.0,
+        -1.5
+      ],
+      "priority": 1,
+      "sequence_index": 34,
+      "task_id": 35
+    },
+    {
+      "arrival_time": 673.296,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 35,
+      "task_id": 36
+    },
+    {
+      "arrival_time": 685.968,
+      "deadline_time": null,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 36,
+      "task_id": 37
+    },
+    {
+      "arrival_time": 726.944,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 37,
+      "task_id": 38
+    },
+    {
+      "arrival_time": 744.88,
+      "deadline_time": null,
+      "delivery_location": "S6",
+      "delivery_position": [
+        -1.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 38,
+      "task_id": 39
+    },
+    {
+      "arrival_time": 752.448,
+      "deadline_time": 1177.4479999999999,
+      "delivery_location": "S1",
+      "delivery_position": [
+        -3.0,
+        1.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 2,
+      "sequence_index": 39,
+      "task_id": 40
+    },
+    {
+      "arrival_time": 776.576,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 40,
+      "task_id": 41
+    },
+    {
+      "arrival_time": 783.04,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 41,
+      "task_id": 42
+    },
+    {
+      "arrival_time": 798.6080000000001,
+      "deadline_time": null,
+      "delivery_location": "S6",
+      "delivery_position": [
+        -1.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 42,
+      "task_id": 43
+    },
+    {
+      "arrival_time": 804.128,
+      "deadline_time": 1229.1280000000002,
+      "delivery_location": "S4",
+      "delivery_position": [
+        3.0,
+        1.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 2,
+      "sequence_index": 43,
+      "task_id": 44
+    },
+    {
+      "arrival_time": 804.416,
+      "deadline_time": 1229.4160000000002,
+      "delivery_location": "WS2",
+      "delivery_position": [
+        0.0,
+        3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 2,
+      "sequence_index": 44,
+      "task_id": 45
+    },
+    {
+      "arrival_time": 833.712,
+      "deadline_time": null,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 45,
+      "task_id": 46
+    },
+    {
+      "arrival_time": 838.928,
+      "deadline_time": 1263.9279999999999,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "S5",
+      "pickup_position": [
+        -3.0,
+        -1.5
+      ],
+      "priority": 2,
+      "sequence_index": 46,
+      "task_id": 47
+    },
+    {
+      "arrival_time": 845.232,
+      "deadline_time": null,
+      "delivery_location": "S1",
+      "delivery_position": [
+        -3.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 47,
+      "task_id": 48
+    },
+    {
+      "arrival_time": 874.416,
+      "deadline_time": 1299.4160000000002,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "S1",
+      "pickup_position": [
+        -3.0,
+        1.5
+      ],
+      "priority": 2,
+      "sequence_index": 48,
+      "task_id": 49
+    },
+    {
+      "arrival_time": 883.84,
+      "deadline_time": null,
+      "delivery_location": "S8",
+      "delivery_position": [
+        3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 49,
+      "task_id": 50
+    },
+    {
+      "arrival_time": 890.88,
+      "deadline_time": null,
+      "delivery_location": "S5",
+      "delivery_position": [
+        -3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 50,
+      "task_id": 51
+    },
+    {
+      "arrival_time": 905.264,
+      "deadline_time": null,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 51,
+      "task_id": 52
+    },
+    {
+      "arrival_time": 921.456,
+      "deadline_time": null,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 52,
+      "task_id": 53
+    },
+    {
+      "arrival_time": 934.384,
+      "deadline_time": null,
+      "delivery_location": "WS5",
+      "delivery_position": [
+        0.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS4",
+      "pickup_position": [
+        -6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 53,
+      "task_id": 54
+    },
+    {
+      "arrival_time": 1007.312,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 54,
+      "task_id": 55
+    },
+    {
+      "arrival_time": 1015.8720000000001,
+      "deadline_time": 1440.872,
+      "delivery_location": "WS2",
+      "delivery_position": [
+        0.0,
+        3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 2,
+      "sequence_index": 55,
+      "task_id": 56
+    },
+    {
+      "arrival_time": 1016.32,
+      "deadline_time": null,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 56,
+      "task_id": 57
+    },
+    {
+      "arrival_time": 1026.496,
+      "deadline_time": null,
+      "delivery_location": "S4",
+      "delivery_position": [
+        3.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 57,
+      "task_id": 58
+    },
+    {
+      "arrival_time": 1058.928,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S5",
+      "pickup_position": [
+        -3.0,
+        -1.5
+      ],
+      "priority": 1,
+      "sequence_index": 58,
+      "task_id": 59
+    },
+    {
+      "arrival_time": 1062.832,
+      "deadline_time": null,
+      "delivery_location": "S5",
+      "delivery_position": [
+        -3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS4",
+      "pickup_position": [
+        -6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 59,
+      "task_id": 60
+    },
+    {
+      "arrival_time": 1091.424,
+      "deadline_time": 1516.424,
+      "delivery_location": "WS5",
+      "delivery_position": [
+        0.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 2,
+      "sequence_index": 60,
+      "task_id": 61
+    },
+    {
+      "arrival_time": 1102.32,
+      "deadline_time": null,
+      "delivery_location": "WS2",
+      "delivery_position": [
+        0.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 61,
+      "task_id": 62
+    },
+    {
+      "arrival_time": 1116.272,
+      "deadline_time": 1391.272,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": 275,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 3,
+      "sequence_index": 62,
+      "task_id": 63
+    },
+    {
+      "arrival_time": 1120.096,
+      "deadline_time": 1395.096,
+      "delivery_location": "WS5",
+      "delivery_position": [
+        0.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 275,
+      "pickup_location": "S7",
+      "pickup_position": [
+        1.0,
+        -1.5
+      ],
+      "priority": 3,
+      "sequence_index": 63,
+      "task_id": 64
+    },
+    {
+      "arrival_time": 1123.328,
+      "deadline_time": null,
+      "delivery_location": "S8",
+      "delivery_position": [
+        3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 64,
+      "task_id": 65
+    },
+    {
+      "arrival_time": 1135.4080000000001,
+      "deadline_time": null,
+      "delivery_location": "S2",
+      "delivery_position": [
+        -1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 65,
+      "task_id": 66
+    },
+    {
+      "arrival_time": 1139.696,
+      "deadline_time": null,
+      "delivery_location": "S8",
+      "delivery_position": [
+        3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 66,
+      "task_id": 67
+    },
+    {
+      "arrival_time": 1146.96,
+      "deadline_time": 1571.96,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 2,
+      "sequence_index": 67,
+      "task_id": 68
+    },
+    {
+      "arrival_time": 1167.776,
+      "deadline_time": null,
+      "delivery_location": "WS2",
+      "delivery_position": [
+        0.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 68,
+      "task_id": 69
+    },
+    {
+      "arrival_time": 1174.224,
+      "deadline_time": null,
+      "delivery_location": "WS2",
+      "delivery_position": [
+        0.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S3",
+      "pickup_position": [
+        1.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 69,
+      "task_id": 70
+    },
+    {
+      "arrival_time": 1186.288,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 70,
+      "task_id": 71
+    },
+    {
+      "arrival_time": 1194.112,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 71,
+      "task_id": 72
+    },
+    {
+      "arrival_time": 1210.768,
+      "deadline_time": null,
+      "delivery_location": "S4",
+      "delivery_position": [
+        3.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 72,
+      "task_id": 73
+    },
+    {
+      "arrival_time": 1272.464,
+      "deadline_time": null,
+      "delivery_location": "S8",
+      "delivery_position": [
+        3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 73,
+      "task_id": 74
+    },
+    {
+      "arrival_time": 1272.496,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 74,
+      "task_id": 75
+    },
+    {
+      "arrival_time": 1301.04,
+      "deadline_time": null,
+      "delivery_location": "S1",
+      "delivery_position": [
+        -3.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 75,
+      "task_id": 76
+    },
+    {
+      "arrival_time": 1333.2160000000001,
+      "deadline_time": null,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 76,
+      "task_id": 77
+    },
+    {
+      "arrival_time": 1397.776,
+      "deadline_time": null,
+      "delivery_location": "S3",
+      "delivery_position": [
+        1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 77,
+      "task_id": 78
+    },
+    {
+      "arrival_time": 1399.984,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S8",
+      "pickup_position": [
+        3.0,
+        -1.5
+      ],
+      "priority": 1,
+      "sequence_index": 78,
+      "task_id": 79
+    },
+    {
+      "arrival_time": 1411.1200000000001,
+      "deadline_time": 1836.1200000000001,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 2,
+      "sequence_index": 79,
+      "task_id": 80
+    },
+    {
+      "arrival_time": 1424.912,
+      "deadline_time": null,
+      "delivery_location": "S3",
+      "delivery_position": [
+        1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 80,
+      "task_id": 81
+    },
+    {
+      "arrival_time": 1447.5520000000001,
+      "deadline_time": null,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S7",
+      "pickup_position": [
+        1.0,
+        -1.5
+      ],
+      "priority": 1,
+      "sequence_index": 81,
+      "task_id": 82
+    },
+    {
+      "arrival_time": 1467.856,
+      "deadline_time": null,
+      "delivery_location": "S2",
+      "delivery_position": [
+        -1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 82,
+      "task_id": 83
+    },
+    {
+      "arrival_time": 1470.64,
+      "deadline_time": null,
+      "delivery_location": "S3",
+      "delivery_position": [
+        1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 83,
+      "task_id": 84
+    },
+    {
+      "arrival_time": 1470.704,
+      "deadline_time": null,
+      "delivery_location": "S6",
+      "delivery_position": [
+        -1.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 84,
+      "task_id": 85
+    },
+    {
+      "arrival_time": 1482.624,
+      "deadline_time": 1757.624,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 275,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 3,
+      "sequence_index": 85,
+      "task_id": 86
+    },
+    {
+      "arrival_time": 1491.936,
+      "deadline_time": null,
+      "delivery_location": "S2",
+      "delivery_position": [
+        -1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 86,
+      "task_id": 87
+    },
+    {
+      "arrival_time": 1521.84,
+      "deadline_time": null,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 87,
+      "task_id": 88
+    },
+    {
+      "arrival_time": 1523.104,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S5",
+      "pickup_position": [
+        -3.0,
+        -1.5
+      ],
+      "priority": 1,
+      "sequence_index": 88,
+      "task_id": 89
+    },
+    {
+      "arrival_time": 1528.064,
+      "deadline_time": 1953.064,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 2,
+      "sequence_index": 89,
+      "task_id": 90
+    },
+    {
+      "arrival_time": 1537.568,
+      "deadline_time": null,
+      "delivery_location": "WS5",
+      "delivery_position": [
+        0.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S2",
+      "pickup_position": [
+        -1.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 90,
+      "task_id": 91
+    },
+    {
+      "arrival_time": 1542.8,
+      "deadline_time": null,
+      "delivery_location": "S5",
+      "delivery_position": [
+        -3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS3",
+      "pickup_position": [
+        6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 91,
+      "task_id": 92
+    },
+    {
+      "arrival_time": 1561.488,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S6",
+      "pickup_position": [
+        -1.0,
+        -1.5
+      ],
+      "priority": 1,
+      "sequence_index": 92,
+      "task_id": 93
+    },
+    {
+      "arrival_time": 1594.176,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 93,
+      "task_id": 94
+    },
+    {
+      "arrival_time": 1602.832,
+      "deadline_time": null,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS4",
+      "pickup_position": [
+        -6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 94,
+      "task_id": 95
+    },
+    {
+      "arrival_time": 1613.5040000000001,
+      "deadline_time": null,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 95,
+      "task_id": 96
+    },
+    {
+      "arrival_time": 1617.1200000000001,
+      "deadline_time": 2042.1200000000001,
+      "delivery_location": "WS2",
+      "delivery_position": [
+        0.0,
+        3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "S6",
+      "pickup_position": [
+        -1.0,
+        -1.5
+      ],
+      "priority": 2,
+      "sequence_index": 96,
+      "task_id": 97
+    },
+    {
+      "arrival_time": 1617.44,
+      "deadline_time": null,
+      "delivery_location": "WS5",
+      "delivery_position": [
+        0.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S5",
+      "pickup_position": [
+        -3.0,
+        -1.5
+      ],
+      "priority": 1,
+      "sequence_index": 97,
+      "task_id": 98
+    },
+    {
+      "arrival_time": 1625.04,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S1",
+      "pickup_position": [
+        -3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 98,
+      "task_id": 99
+    },
+    {
+      "arrival_time": 1644.496,
+      "deadline_time": 2069.496,
+      "delivery_location": "WS5",
+      "delivery_position": [
+        0.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS4",
+      "pickup_position": [
+        -6.0,
+        -3.5
+      ],
+      "priority": 2,
+      "sequence_index": 99,
+      "task_id": 100
+    },
+    {
+      "arrival_time": 1648.64,
+      "deadline_time": 2073.6400000000003,
+      "delivery_location": "S5",
+      "delivery_position": [
+        -3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 2,
+      "sequence_index": 100,
+      "task_id": 101
+    },
+    {
+      "arrival_time": 1652.704,
+      "deadline_time": null,
+      "delivery_location": "S3",
+      "delivery_position": [
+        1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 101,
+      "task_id": 102
+    },
+    {
+      "arrival_time": 1653.984,
+      "deadline_time": null,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S4",
+      "pickup_position": [
+        3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 102,
+      "task_id": 103
+    },
+    {
+      "arrival_time": 1656.768,
+      "deadline_time": null,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S8",
+      "pickup_position": [
+        3.0,
+        -1.5
+      ],
+      "priority": 1,
+      "sequence_index": 103,
+      "task_id": 104
+    },
+    {
+      "arrival_time": 1672.208,
+      "deadline_time": null,
+      "delivery_location": "S1",
+      "delivery_position": [
+        -3.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 104,
+      "task_id": 105
+    },
+    {
+      "arrival_time": 1685.728,
+      "deadline_time": null,
+      "delivery_location": "WS3",
+      "delivery_position": [
+        6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S1",
+      "pickup_position": [
+        -3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 105,
+      "task_id": 106
+    },
+    {
+      "arrival_time": 1693.44,
+      "deadline_time": null,
+      "delivery_location": "S8",
+      "delivery_position": [
+        3.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS6",
+      "pickup_position": [
+        6.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 106,
+      "task_id": 107
+    },
+    {
+      "arrival_time": 1720.528,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S1",
+      "pickup_position": [
+        -3.0,
+        1.5
+      ],
+      "priority": 1,
+      "sequence_index": 107,
+      "task_id": 108
+    },
+    {
+      "arrival_time": 1734.48,
+      "deadline_time": null,
+      "delivery_location": "S7",
+      "delivery_position": [
+        1.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS1",
+      "pickup_position": [
+        -6.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 108,
+      "task_id": 109
+    },
+    {
+      "arrival_time": 1738.016,
+      "deadline_time": null,
+      "delivery_location": "S6",
+      "delivery_position": [
+        -1.0,
+        -1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 109,
+      "task_id": 110
+    },
+    {
+      "arrival_time": 1745.1680000000001,
+      "deadline_time": null,
+      "delivery_location": "WS4",
+      "delivery_position": [
+        -6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS5",
+      "pickup_position": [
+        0.0,
+        -3.5
+      ],
+      "priority": 1,
+      "sequence_index": 110,
+      "task_id": 111
+    },
+    {
+      "arrival_time": 1749.5520000000001,
+      "deadline_time": 2174.552,
+      "delivery_location": "WS6",
+      "delivery_position": [
+        6.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "S8",
+      "pickup_position": [
+        3.0,
+        -1.5
+      ],
+      "priority": 2,
+      "sequence_index": 111,
+      "task_id": 112
+    },
+    {
+      "arrival_time": 1766.336,
+      "deadline_time": null,
+      "delivery_location": "S3",
+      "delivery_position": [
+        1.0,
+        1.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 1,
+      "sequence_index": 112,
+      "task_id": 113
+    },
+    {
+      "arrival_time": 1767.776,
+      "deadline_time": 2192.776,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS4",
+      "pickup_position": [
+        -6.0,
+        -3.5
+      ],
+      "priority": 2,
+      "sequence_index": 113,
+      "task_id": 114
+    },
+    {
+      "arrival_time": 1773.664,
+      "deadline_time": 2198.6639999999998,
+      "delivery_location": "WS1",
+      "delivery_position": [
+        -6.0,
+        3.5
+      ],
+      "max_completion_time_seconds": 425,
+      "pickup_location": "WS2",
+      "pickup_position": [
+        0.0,
+        3.5
+      ],
+      "priority": 2,
+      "sequence_index": 114,
+      "task_id": 115
+    },
+    {
+      "arrival_time": 1787.68,
+      "deadline_time": null,
+      "delivery_location": "WS5",
+      "delivery_position": [
+        0.0,
+        -3.5
+      ],
+      "max_completion_time_seconds": null,
+      "pickup_location": "S6",
+      "pickup_position": [
+        -1.0,
+        -1.5
+      ],
+      "priority": 1,
+      "sequence_index": 115,
+      "task_id": 116
+    }
+  ]
+}

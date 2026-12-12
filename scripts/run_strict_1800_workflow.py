@@ -49,7 +49,7 @@ from all_ai_auto_optimizer import (  # noqa: E402
 )
 from dual_auto_optimizer import train_objective_graph_ppo  # noqa: E402
 from dual_objective import (  # noqa: E402
-    CountRewardProfile, UtilityScoreConfig, UtilityV2RewardProfile,
+    CountRewardProfile, UtilityScoreConfig, UtilityRewardProfile,
     physical_episode_reward_attribution,
 )
 from expert_coefficients import (  # noqa: E402
@@ -114,9 +114,9 @@ TRAINABLE_ALGORITHMS = (
 if not set(TRAINABLE_ALGORITHMS).issubset(ALL_TRAINABLE_ALGORITHMS):
     raise RuntimeError("retained workflow algorithms lack search spaces")
 SEARCH_SPACES = MappingProxyType({
-    policy_id: space
-    for policy_id, space in ALL_SEARCH_SPACES.items()
-    if space.scheduler in TRAINABLE_ALGORITHMS
+    f"{scheduler}_{objective}": ALL_SEARCH_SPACES[f"{scheduler}_{objective}"]
+    for scheduler in TRAINABLE_ALGORITHMS
+    for objective in TRAINABLE_OBJECTIVES
 })
 V18_WORKFLOW_CONTRACT = (
     "dual-objective-training-v18-two-isolated-headless-lanes-"
@@ -716,13 +716,13 @@ def final_evaluation_seed_contract_sha256() -> str:
     return _canonical_sha256(final_evaluation_seed_contract())
 
 
-def utility_profile() -> UtilityV2RewardProfile:
+def utility_profile() -> UtilityRewardProfile:
     document = _load_calibration()
     values = document.get("utility_reward_profile")
     if not isinstance(values, dict):
         raise ValueError("calibration has no Utility reward profile")
-    allowed = {item.name for item in fields(UtilityV2RewardProfile)}
-    profile = UtilityV2RewardProfile(**{
+    allowed = {item.name for item in fields(UtilityRewardProfile)}
+    profile = UtilityRewardProfile(**{
         key: value for key, value in values.items() if key in allowed})
     if profile.horizon_seconds != DURATION_SECONDS:
         raise ValueError("Utility reward profile is not a 1800s profile")
@@ -6425,6 +6425,15 @@ def validate_inputs(phase: str, output_dir: Path) -> None:
 
 
 def parse_args():
+    public_policy_ids = {
+        policy_id.removesuffix("_v2"): policy_id
+        for policy_id in PIPELINE_POLICY_IDS
+    }
+
+    def public_policy_id(value):
+        # Previously documented command lines may still contain the suffix.
+        return value.removesuffix("_v2") if value in PIPELINE_POLICY_IDS else value
+
     parser = argparse.ArgumentParser(description=(
         "Resume-safe sufficient standalone 1800s training, Webots fine "
         "tuning, and all-scheduler Webots evaluation."))
@@ -6452,15 +6461,21 @@ def parse_args():
     parser.add_argument("--max-evaluation-runs", type=int)
     parser.add_argument(
         "--standalone-exit-to-webots", action="append", default=[],
-        choices=PIPELINE_POLICY_IDS,
+        type=public_policy_id, choices=tuple(public_policy_ids),
         help=("persist an identity-bound user request to stop further "
               "standalone training and use the best complete validated "
               "checkpoint for Webots fine-tuning"))
     parser.add_argument(
-        "--stop-after-policy", choices=PIPELINE_POLICY_IDS,
+        "--stop-after-policy", type=public_policy_id, choices=tuple(public_policy_ids),
         help=("stop cleanly after the selected model completes its full "
               "training, Webots guard, and final-evaluation pipeline"))
-    return parser.parse_args()
+    args = parser.parse_args()
+    args.standalone_exit_to_webots = [
+        public_policy_ids[value] for value in args.standalone_exit_to_webots
+    ]
+    if args.stop_after_policy is not None:
+        args.stop_after_policy = public_policy_ids[args.stop_after_policy]
+    return args
 
 
 def main() -> int:
@@ -7321,7 +7336,7 @@ def main() -> int:
             state.get("training_semantics_version") ==
                 TRAINING_SEMANTICS_VERSION and
             state.get("formal_protocol_sha256") == formal_protocol_sha256() and
-            state.get("ai_objective_instances") == 20 and
+            state.get("ai_objective_instances") == len(AI_SPECS) and
             state.get("pipeline_execution_contract") ==
                 "two-headless-lanes-serial-physical-v1" and
             state.get("pipeline_policy_order") == list(PIPELINE_POLICY_IDS) and

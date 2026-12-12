@@ -17,8 +17,8 @@ from schedulers import (
 )
 from task_generator import TransportTask
 from dual_objective import (
-    CountRewardProfile, UtilityScoreConfig, UtilityV2RewardProfile,
-    utility_v2_evaluation,
+    CountRewardProfile, UtilityScoreConfig, UtilityRewardProfile,
+    utility_evaluation,
 )
 
 
@@ -80,7 +80,7 @@ class SchedulingEnvironment:
             raise ValueError("legacy reward and reward_profile are exclusive")
         if (reward_profile is not None and not isinstance(
                 reward_profile, (CountRewardProfile,
-                                 UtilityV2RewardProfile))):
+                                 UtilityRewardProfile))):
             raise ValueError("unsupported reward profile")
         self.config = config or RLEnvironmentConfig()
         self.reward_config = reward or RewardConfig()
@@ -415,31 +415,7 @@ class SchedulingEnvironment:
         distance_before = float(
             self._runtime.telemetry["distance_travelled"])
         if action == self.no_op_action:
-            had_active = self._has_active_executions()
-            had_future = self._has_future_arrivals()
-            events = self._runtime.advance_until_event()
-            self._sync_runtime()
-            completed = sum(
-                event.get("type") == "task_completed" for event in events)
-            distance = (float(self._runtime.telemetry["distance_travelled"])
-                        - distance_before)
-            components = self._profile_reward(events)
-            reward = (self._event_reward(events, distance)
-                      if components is None else components["reward_total"])
-            if (components is None and not events and
-                    not had_active and not had_future):
-                reward += self.reward_config.no_op
-            truncated = self._step >= self.config.max_steps_per_episode
-            return self.observe(), float(reward), self._is_terminal_state(), truncated, {
-                "no_op": True,
-                "completed_this_step": completed,
-                "completed_count": len(self._completed_ids),
-                "runtime_events": events,
-                "distance_travelled": distance,
-                "reward_components": components,
-                **self._truncation_info(truncated),
-                "dynamics_version": HEADLESS_DYNAMICS_VERSION,
-            }
+            return self._advance_without_dispatch(distance_before)
 
         assignment = self.assignment_for_action(action)
         if assignment is None:
@@ -502,6 +478,33 @@ class SchedulingEnvironment:
         truncated = self._step >= self.config.max_steps_per_episode
         return self.observe(), float(reward), bool(terminated), bool(truncated), {
             "assignment": (assignment.robot_id, task.task_id),
+            "completed_this_step": completed,
+            "completed_count": len(self._completed_ids),
+            "runtime_events": events,
+            "distance_travelled": distance,
+            "reward_components": components,
+            **self._truncation_info(truncated),
+            "dynamics_version": HEADLESS_DYNAMICS_VERSION,
+        }
+
+    def _advance_without_dispatch(self, distance_before, *, max_seconds=None):
+        had_active = self._has_active_executions()
+        had_future = self._has_future_arrivals()
+        events = self._runtime.advance_until_event(max_seconds=max_seconds)
+        self._sync_runtime()
+        completed = sum(
+            event.get("type") == "task_completed" for event in events)
+        distance = (float(self._runtime.telemetry["distance_travelled"])
+                    - distance_before)
+        components = self._profile_reward(events)
+        reward = (self._event_reward(events, distance)
+                  if components is None else components["reward_total"])
+        if (components is None and not events and
+                not had_active and not had_future):
+            reward += self.reward_config.no_op
+        truncated = self._step >= self.config.max_steps_per_episode
+        return self.observe(), float(reward), self._is_terminal_state(), truncated, {
+            "no_op": True,
             "completed_this_step": completed,
             "completed_count": len(self._completed_ids),
             "runtime_events": events,
@@ -602,7 +605,7 @@ class SchedulingEnvironment:
             }
             for task in self._tasks if task.assignment_time is not None
         }
-        return utility_v2_evaluation(
+        return utility_evaluation(
             self._tasks, config, route_distances=route_distances)
 
     def step_scheduler(self, scheduler):
@@ -629,6 +632,20 @@ class SchedulingEnvironment:
         pending = list(self._task_slots)
         try:
             decision = scheduler.assign(pending, self._robots, self._context)
+            diagnostics = dict(decision.diagnostics or {})
+            if (decision.is_feasible and not decision.assignments and
+                    diagnostics.get("intentional_wait")):
+                self._step += 1
+                distance = float(self._runtime.telemetry["distance_travelled"])
+                wait_until = diagnostics.get("wait_until")
+                max_seconds = (wait_until - self._context.current_time
+                               if wait_until is not None else None)
+                transition = self._advance_without_dispatch(
+                    distance, max_seconds=max_seconds)
+                info = dict(transition[4], scheduler_name=decision.algorithm_name,
+                            scheduler_diagnostics=diagnostics,
+                            scheduler_computation_time=decision.computation_time)
+                return transition[:4] + (info,)
             valid, reason = validate_assignments(
                 decision.assignments, pending, self._robots, self._context)
             if not decision.is_feasible or not valid:

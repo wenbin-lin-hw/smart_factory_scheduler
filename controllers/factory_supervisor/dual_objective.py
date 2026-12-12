@@ -364,7 +364,7 @@ class CountRewardProfile:
 
 
 @dataclass(frozen=True)
-class UtilityV2RewardProfile:
+class UtilityRewardProfile:
     """Initial Utility V2 reward profile with explicit deadline scale."""
 
     lambda_deadline: float
@@ -705,7 +705,7 @@ def _reset_reward_cursors(task: TransportTask) -> None:
 def physical_episode_reward_attribution(
         tasks: Iterable[TransportTask], rollout_actions: Iterable[object], *,
         objective: str,
-        utility_profile: Optional[UtilityV2RewardProfile] = None,
+        utility_profile: Optional[UtilityRewardProfile] = None,
         collision_count: int = 0,
         horizon_seconds: float = 1800.0) -> dict:
     """Attribute an audited physical episode return to committed actions.
@@ -789,7 +789,7 @@ def physical_episode_reward_attribution(
         profile_hash = CountRewardProfile(
             horizon_seconds=horizon).sha256
     else:
-        if not isinstance(utility_profile, UtilityV2RewardProfile):
+        if not isinstance(utility_profile, UtilityRewardProfile):
             raise ValueError("utility_v2 attribution requires its reward profile")
         if utility_profile.horizon_seconds != horizon:
             raise ValueError("Utility reward horizon differs from attribution")
@@ -946,7 +946,7 @@ def _percentile95(values) -> Optional[float]:
             + ordered[upper] * (index - lower))
 
 
-def utility_v2_evaluation(
+def utility_evaluation(
         tasks: Iterable[TransportTask], config: UtilityScoreConfig, *,
         route_distances: Optional[Mapping[int, Mapping[str, float]]] = None
         ) -> dict:

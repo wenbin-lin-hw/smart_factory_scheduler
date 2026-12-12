@@ -554,7 +554,7 @@ def create_scheduler(scheduler_type: str, model_path: Optional[str] = None,
             return scheduler_class(model_path)
 
         if scheduler_type == "NeuralSARSA":
-            from sarsa_v4_runtime import NeuralSARSAScheduler
+            from neural_sarsa_runtime import NeuralSARSAScheduler
             return NeuralSARSAScheduler(model_path, seed=seed)
 
         from rl_schedulers import RLSchedulerSafetyWrapper

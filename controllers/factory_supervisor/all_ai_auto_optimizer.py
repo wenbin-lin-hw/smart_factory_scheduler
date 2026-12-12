@@ -16,7 +16,7 @@ from advanced_rl_agents import RainbowConfig
 from graph_ppo_scheduler import GraphPPOConfig
 from headless_training_runtime import HEADLESS_DYNAMICS_VERSION
 from rl_agents import DQNConfig
-from sarsa_v4_agent import SarsaV4Config
+from neural_sarsa_agent import NeuralSARSAConfig
 
 
 ALL_AI_SEARCH_VERSION = (
@@ -200,7 +200,7 @@ def _validate_parameters(policy_id: str, parameters: Mapping[str, object]
     elif algorithm == "RainbowDQN":
         RainbowConfig(**values)
     elif algorithm == "NeuralSARSA":
-        SarsaV4Config(**values)
+        NeuralSARSAConfig(**values)
     elif algorithm == "DQN":
         DQNConfig(**values)
     else:

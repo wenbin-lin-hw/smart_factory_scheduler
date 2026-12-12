@@ -16,9 +16,9 @@ from typing import Iterable, Mapping, Optional, Sequence, Tuple
 import numpy as np
 
 from dual_objective import (
-    CountRewardProfile, UtilityScoreConfig, UtilityV2RewardProfile,
+    CountRewardProfile, UtilityScoreConfig, UtilityRewardProfile,
     count_evaluation, paired_count_delta,
-    physical_episode_reward_attribution, utility_v2_evaluation,
+    physical_episode_reward_attribution, utility_evaluation,
 )
 from graph_ppo_scheduler import (
     GraphPPOConfig, GraphPPOModel, GraphRolloutStep, graph_policy_inputs,
@@ -411,8 +411,8 @@ def _objective_reward_profile(objective: str, duration_seconds: float,
         return CountRewardProfile(horizon_seconds=duration)
     if objective != "utility_v2":
         raise ValueError("objective must be count or utility_v2")
-    if not isinstance(utility_profile, UtilityV2RewardProfile):
-        raise ValueError("Utility training requires UtilityV2RewardProfile")
+    if not isinstance(utility_profile, UtilityRewardProfile):
+        raise ValueError("Utility training requires UtilityRewardProfile")
     if utility_profile.horizon_seconds != duration:
         raise ValueError("Utility reward profile horizon differs from training")
     if utility_profile.gamma != 1.0:
@@ -453,7 +453,7 @@ def train_objective_graph_ppo(
         model: GraphPPOModel, objective: str,
         episode_keys: Sequence[Tuple[str, int]], *,
         duration_seconds: float,
-        utility_profile: Optional[UtilityV2RewardProfile] = None,
+        utility_profile: Optional[UtilityRewardProfile] = None,
         manifests: Optional[Mapping[Tuple[str, int], dict]] = None,
         max_steps_per_episode: Optional[int] = None,
         seed_partition: str = "standalone_training") -> dict:
@@ -787,7 +787,7 @@ def _trial_model_seed(sampler_seed: int, objective: str,
 def run_successive_halving_study(
         contract: AutoTuningContract, objective: str, *,
         validation_callback,
-        utility_profile: Optional[UtilityV2RewardProfile] = None,
+        utility_profile: Optional[UtilityRewardProfile] = None,
         manifests: Optional[Mapping[Tuple[str, int], dict]] = None
         ) -> AutoTuningStudyResult:
     """Train, validate and prune deterministic GraphPPO configurations.
@@ -926,14 +926,14 @@ def run_successive_halving_study(
 
 @dataclass(frozen=True)
 class OptimizationCalibration:
-    utility_reward_profile: UtilityV2RewardProfile
+    utility_reward_profile: UtilityRewardProfile
     utility_score_config: UtilityScoreConfig
 
     def __post_init__(self):
         if not isinstance(
-                self.utility_reward_profile, UtilityV2RewardProfile):
+                self.utility_reward_profile, UtilityRewardProfile):
             raise ValueError(
-                "utility_reward_profile must be UtilityV2RewardProfile")
+                "utility_reward_profile must be UtilityRewardProfile")
         if not isinstance(self.utility_score_config, UtilityScoreConfig):
             raise ValueError(
                 "utility_score_config must be UtilityScoreConfig")
@@ -946,7 +946,7 @@ class OptimizationCalibration:
         duration = _strict_float(
             duration_seconds, "duration_seconds", positive=True)
         return cls(
-            utility_reward_profile=UtilityV2RewardProfile(
+            utility_reward_profile=UtilityRewardProfile(
                 lambda_deadline=1.0, horizon_seconds=duration),
             utility_score_config=UtilityScoreConfig(
                 tau_by_priority={1: 100.0, 2: 200.0, 3: 300.0},
@@ -1065,7 +1065,7 @@ def _run_validation_episode(*, scheduler_name: str, model_path,
         }
         for task in final_tasks if task.assignment_time is not None
     }
-    utility_score = utility_v2_evaluation(
+    utility_score = utility_evaluation(
         final_tasks, calibration.utility_score_config,
         route_distances=route_distances)
     if not math.isfinite(episode_return):

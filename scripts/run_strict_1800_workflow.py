@@ -1,4 +1,4 @@
-
+"""Train, fine-tune and evaluate the registered dual-objective policies."""
 
 from __future__ import annotations
 
@@ -951,15 +951,10 @@ def _fresh_model(spec: dict, seed: int):
     parameters = training_parameters(spec)
     if name == "GraphPPO":
         return GraphPPOModel(GraphPPOConfig(**parameters), seed=seed)
-    if name in ADVANCED_VALUE:
-        config_type = {
-            "RainbowDQN": RainbowConfig,
-            "QRDQN": QRDQNConfig,
-            "CQL": CQLConfig,
-        }[name]
+    if name == "RainbowDQN":
         return ADVANCED_VALUE[name](
             state_dim, action_dim, no_op,
-            config=config_type(**parameters), seed=seed)
+            config=RainbowConfig(**parameters), seed=seed)
     if name == "LinUCB":
         return LinUCBModel.create(alpha=parameters["alpha"])
     if name == "PPO_RL":
@@ -2436,20 +2431,12 @@ def _same_seed_reference_results(output_dir: Path, partition: str,
     return references
 
 
-def _run_standalone_validation_episode(spec: dict, checkpoint: Path,
-                                       manifest: dict, scenario: str,
-                                       seed: int, *,
-                                       same_seed_references: dict | None = None
-                                       ) -> dict:
-    """Evaluate a frozen checkpoint without exposing a training entry point."""
-    validate_model_identity(spec, checkpoint)
-    before_hash = sha256_file(checkpoint)
-    scheduler = create_scheduler(
-        spec["scheduler"], model_path=str(checkpoint), seed=seed,
-        allow_safe_fallback=False)
+def evaluate_frozen_scheduler(scheduler, manifest: dict, scenario: str,
+                              seed: int, objective: str) -> dict:
+    """Run a scheduler through the same fixed-horizon validation environment."""
     environment, robots, tasks, context, step_limit, profile = (
         _episode_environment(
-            manifest, scenario, seed, spec["objective"]))
+            manifest, scenario, seed, objective))
     if getattr(scheduler, "uses_traffic", False):
         context = replace(context, configuration={
             **context.configuration, "graph_traffic_enabled": True})
@@ -2483,15 +2470,52 @@ def _run_standalone_validation_episode(spec: dict, checkpoint: Path,
         raise RuntimeError(
             "standalone validation did not reach the 1800s horizon")
     runtime = _validate_runtime(environment, manifest)
-    after_hash = sha256_file(checkpoint)
-    if after_hash != before_hash:
-        raise RuntimeError("pure standalone validation mutated checkpoint")
     utility = environment.formal_utility_evaluation(utility_score_config())
     completed = int(runtime.get("tasks_completed", -1))
     utility_score = utility.get("utility_score_deadline_v2")
     if completed < 0 or not isinstance(utility_score, (int, float)) or not (
             math.isfinite(float(utility_score))):
         raise RuntimeError("standalone validation metric is invalid")
+    return {
+        "scenario": scenario,
+        "seed": seed,
+        "duration_seconds": DURATION_SECONDS,
+        "current_time": float(runtime["current_time"]),
+        "fixed_horizon": runtime["fixed_horizon"],
+        "horizon_finalized": runtime["horizon_finalized"],
+        "termination_reason": runtime["termination_reason"],
+        "runtime_mode": runtime["runtime_mode"],
+        "dynamics_version": runtime["dynamics_version"],
+        "physics_fidelity": runtime["physics_fidelity"],
+        "joint_runtime": runtime["joint_runtime"],
+        "route_planner": runtime["route_planner"],
+        "completed_tasks": completed,
+        "utility_score_deadline_v2": float(utility_score),
+        "pure_policy_eligible": bool(
+            fallback_commits == 0 and invalid_outputs == 0 and
+            timeout_count == 0),
+        "fallback_scheduler_commits": fallback_commits,
+        "invalid_scheduler_outputs": invalid_outputs,
+        "scheduler_timeout_count": timeout_count,
+        "task_manifest_sha256": manifest["task_manifest_sha256"],
+    }
+
+
+def _run_standalone_validation_episode(spec: dict, checkpoint: Path,
+                                       manifest: dict, scenario: str,
+                                       seed: int, *,
+                                       same_seed_references: dict | None = None
+                                       ) -> dict:
+    """Evaluate a frozen checkpoint without exposing a training entry point."""
+    validate_model_identity(spec, checkpoint)
+    before_hash = sha256_file(checkpoint)
+    scheduler = create_scheduler(
+        spec["scheduler"], model_path=str(checkpoint), seed=seed,
+        allow_safe_fallback=False)
+    metrics = evaluate_frozen_scheduler(
+        scheduler, manifest, scenario, seed, spec["objective"])
+    if sha256_file(checkpoint) != before_hash:
+        raise RuntimeError("pure standalone validation mutated checkpoint")
     if same_seed_references is not None:
         if not isinstance(same_seed_references, dict) or not all(
                 _valid_standalone_reference(
@@ -2509,33 +2533,13 @@ def _run_standalone_validation_episode(spec: dict, checkpoint: Path,
         "policy_id": spec["policy_id"],
         "scheduler": spec["scheduler"],
         "objective": spec["objective"],
-        "scenario": scenario,
-        "seed": seed,
-        "duration_seconds": DURATION_SECONDS,
-        "current_time": float(runtime["current_time"]),
-        "fixed_horizon": runtime["fixed_horizon"],
-        "horizon_finalized": runtime["horizon_finalized"],
-        "termination_reason": runtime["termination_reason"],
-        "runtime_mode": runtime["runtime_mode"],
-        "dynamics_version": runtime["dynamics_version"],
-        "physics_fidelity": runtime["physics_fidelity"],
-        "joint_runtime": runtime["joint_runtime"],
-        "route_planner": runtime["route_planner"],
-        "completed_tasks": completed,
-        "utility_score_deadline_v2": float(utility_score),
+        **metrics,
         "rollout_policy": spec["scheduler"],
         "metric_owner": spec["scheduler"],
         "same_seed_references": same_seed_references,
-        "pure_policy_eligible": bool(
-            fallback_commits == 0 and invalid_outputs == 0 and
-            timeout_count == 0),
-        "fallback_scheduler_commits": fallback_commits,
-        "invalid_scheduler_outputs": invalid_outputs,
-        "scheduler_timeout_count": timeout_count,
         "checkpoint_sha256": before_hash,
         "checkpoint_identity_sha256": sha256_file(
             model_identity_path(checkpoint)),
-        "task_manifest_sha256": manifest["task_manifest_sha256"],
     }
 
 
@@ -6445,7 +6449,7 @@ def parse_args():
         help="write the detailed final report here after full evaluation")
     parser.add_argument(
         "--webots", type=Path,
-        default=Path(r"C:\Program Files\Webots\msys64\mingw64\bin\webots.exe"))
+        default=run_experiments.default_webots())
     parser.add_argument(
         "--phase", choices=(
             "all", "standalone", "headless", "fine-tune", "evaluate",

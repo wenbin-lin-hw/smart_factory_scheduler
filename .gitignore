@@ -22,3 +22,4 @@ Thumbs.db
 # Generated experiment results and logs
 /results/
 *.log
+/tests/
